@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amr Hussein | Official Links</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,600;1,800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    font-family:'Poppins',sans-serif;
+    background:#f2f2f2;
+    color:#111;
+    min-height:100vh;
+    display:flex;justify-content:center;
+    padding:28px 16px 40px;
+  }
+  .card{width:100%;max-width:430px;text-align:center}
+  .top-badge{
+    display:inline-block;font-size:11px;letter-spacing:3px;text-transform:uppercase;
+    background:#111;color:#fff;
+    padding:8px 16px;border-radius:100px;margin-bottom:20px;
+  }
+  .avatar-wrap{
+    width:150px;height:150px;margin:0 auto 14px;padding:4px;border-radius:50%;
+    background:linear-gradient(135deg,#E11D2E 0%,#E11D2E 50%,#004D98 50%,#004D98 100%);
+    box-shadow:0 10px 30px rgba(0,0,0,.18);
+  }
+  .avatar-wrap img{
+    width:100%;height:100%;object-fit:cover;
+    border-radius:50%;border:5px solid #fff;display:block;
+  }
+  h1{
+    font-family:'Playfair Display',serif;
+    font-style:italic;font-weight:800;
+    font-size:50px;line-height:1;
+    color:#111;letter-spacing:.5px;
+  }
+  .username{color:#888;font-size:14px;margin-top:8px}
+  .bio{
+    background:#fff;border:1px solid #e5e5e5;
+    border-radius:18px;padding:16px 14px;
+    font-size:14px;line-height:1.8;
+    margin:20px auto 24px;font-weight:500;
+    box-shadow:0 4px 20px rgba(0,0,0,.05);
+  }
+  .bio span{font-size:15px}
+  .links{display:flex;flex-direction:column;gap:12px}
+  .link{
+    display:flex;align-items:center;gap:13px;
+    background:#fff;border:1px solid #e8e8e8;
+    padding:14px 14px;border-radius:18px;
+    text-decoration:none;color:#111;
+    transition:.2s;box-shadow:0 2px 10px rgba(0,0,0,.04);
+    text-align:left;
+  }
+  .link:active{transform:scale(.98)}
+  .icon{
+    width:46px;height:46px;min-width:46px;border-radius:14px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:20px;font-weight:800;color:#fff;
+  }
+  .fb{background:#1877F2}.yt{background:#FF0000}.tg{background:#229ED9}
+  .th{background:#111}.ig{background:linear-gradient(135deg,#F58529,#DD2A7B,#8134AF)}
+  .link-text{flex:1}
+  .link-text small{display:block;color:#888;font-size:12px;margin-top:2px}
+  .link-text b{font-size:15.5px}
+  .btn{
+    background:#111;color:#fff;border:none;
+    padding:9px 16px;border-radius:100px;
+    font-family:'Poppins';font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;
+  }
+  .link:hover .btn{background:#E11D2E}
+  .share-btn{
+    margin-top:16px;width:100%;padding:14px;border-radius:16px;
+    border:1px solid #ddd;background:#fff;color:#111;
+    font-family:'Poppins';font-size:14px;font-weight:600;cursor:pointer;
+  }
+  .footer{margin-top:22px;color:#999;font-size:12px}
+  .footer b{color:#555}
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="top-badge">✦ Official Page ✦</div>
+
+    <div class="avatar-wrap">
+      <img src="amr.jpg" alt="Amr Hussein">
+    </div>
+
+    <h1>Amr Hussein</h1>
+    <div class="username">@amr_h_salman</div>
+
+    <div class="bio">
+      <span>Two colors, one passion 🔴💙<br>
+      #AlAhly4Life #ForçaBarça<br>
+      Red soul, Blaugrana heart.</span>
+    </div>
+
+    <div class="links">
+      <a class="link" href="https://www.instagram.com/amr_h_salman" target="_blank">
+        <div class="icon ig">◎</div>
+        <div class="link-text"><b>Instagram</b><small>@amr_h_salman</small></div>
+        <button class="btn">Follow</button>
+      </a>
+
+      <a class="link" href="https://www.facebook.com/amr.hussein.87448" target="_blank">
+        <div class="icon fb">f</div>
+        <div class="link-text"><b>Facebook</b><small>Amr Hussein</small></div>
+        <button class="btn">Follow</button>
+      </a>
+
+      <a class="link" href="https://www.youtube.com/@pcnexo" target="_blank">
+        <div class="icon yt">▶</div>
+        <div class="link-text"><b>YouTube - PC NEXO</b><small>@pcnexo</small></div>
+        <button class="btn">Subscribe</button>
+      </a>
+
+      <a class="link" href="https://www.threads.com/@amr_h_salman" target="_blank">
+        <div class="icon th">@</div>
+        <div class="link-text"><b>Threads</b><small>@amr_h_salman</small></div>
+        <button class="btn">Follow</button>
+      </a>
+
+      <a class="link" href="https://telegram.me/amr_h_slaman" target="_blank">
+        <div class="icon tg">✈</div>
+        <div class="link-text"><b>Telegram</b><small>@amr_h_slaman</small></div>
+        <button class="btn">Join</button>
+      </a>
+    </div>
+
+    <button class="share-btn" onclick="navigator.clipboard.writeText(window.location.href);this.innerText='تم النسخ ✓'">🔗 مشاركة صفحتي</button>
+
+    <div class="footer">Made with ❤️ by <b>Amr Hussein</b> • © 2026</div>
+  </div>
+</body>
+</html>
