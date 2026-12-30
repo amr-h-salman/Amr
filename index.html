@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amr Hussein | Official Links</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+:root {
+  --bg: #f4f4f7;
+  --card: #ffffff;
+  --text: #111111;
+  --muted: #888888;
+  --border: #e8e8e8;
+}
+[data-theme="dark"] {
+  --bg: #0b0b10;
+  --card: #17171f;
+  --text: #ffffff;
+  --muted: #9a9aab;
+  --border: #2a2a35;
+}
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 0 16px 40px;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(500px 250px at 15% 0%, rgba(225,29,46,0.14), transparent 60%), radial-gradient(500px 250px at 90% 10%, rgba(0,77,152,0.14), transparent 60%);
+  pointer-events: none;
+}
+.card {
+  width: 100%;
+  max-width: 430px;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+.theme-btn {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 100;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--card);
+  font-size: 20px;
+  cursor: pointer;
+}
+.hero {
+  padding: 28px 0 10px;
+  background: transparent;
+}
+.badge {
+  display: inline-block;
+  font-size: 11px;
+  letter-spacing: 3px;
+  background: #111111;
+  color: #ffffff;
+  padding: 8px 16px;
+  border-radius: 100px;
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+[data-theme="dark"] .badge {
+  background: #ffffff;
+  color: #111111;
+}
+.avatar {
+  width: 220px;
+  height: 220px;
+  margin: 0 auto 10px;
+  padding: 5px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #E11D2E 50%, #004D98 50%);
+  box-shadow: 0 14px 40px rgba(0,0,0,0.2);
+  will-change: transform;
+}
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 5px solid var(--card);
+  display: block;
+}
+h1 {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 900;
+  font-size: 38px;
+  text-transform: uppercase;
+}
+h1 span {
+  color: #E11D2E;
+}
+.user {
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: 6px;
+}
+.bio {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 16px;
+  font-size: 14px;
+  line-height: 1.8;
+  margin: 18px 0 22px;
+}
+.links {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 14px;
+  border-radius: 18px;
+  text-decoration: none;
+  color: var(--text);
+}
+.icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.icon img {
+  width: 26px;
+  height: 26px;
+  display: block;
+}
+.fb {
+  background: #1877F2;
+}
+.yt {
+  background: #FF0000;
+}
+.tg {
+  background: #229ED9;
+}
+.th {
+  background: #000000;
+  color: #ffffff;
+  font-weight: 900;
+  font-size: 26px;
+  font-family: 'Outfit', sans-serif;
+}
+.ig {
+  background: linear-gradient(45deg, #F9CE34, #EE2A7B, #6228D7);
+}
+.txt {
+  flex: 1;
+  text-align: left;
+}
+.txt small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+}
+.txt b {
+  font-size: 15px;
+  font-family: 'Outfit', sans-serif;
+}
+.btn {
+  background: #111111;
+  color: #ffffff;
+  border: none;
+  padding: 9px 14px;
+  border-radius: 100px;
+  font-size: 13px;
+  font-weight: 600;
+}
+[data-theme="dark"] .btn {
+  background: #ffffff;
+  color: #111111;
+}
+.share {
+  margin-top: 16px;
+  width: 100%;
+  padding: 14px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  font-weight: 700;
+  cursor: pointer;
+}
+.footer {
+  margin-top: 20px;
+  color: var(--muted);
+  font-size: 12px;
+}
+</style>
+</head>
+<body>
+<button class="theme-btn" id="themeBtn">🌙</button>
+<div class="card">
+<div class="hero" id="hero">
+<div class="badge">✦ Official Page ✦</div>
+<div class="avatar" id="avatar"><img src="amr.jpg" alt="Amr Hussein"></div>
+<h1>AMR <span>HUSSEIN</span></h1>
+<div class="user">@amr_h_salman</div>
+</div>
+<div class="bio">Two colors, one passion 🔴💙<br>#AlAhly4Life #ForçaBarça<br>Red soul, Blaugrana heart.</div>
+<div class="links">
+<a class="link" href="https://www.instagram.com/amr_h_salman" target="_blank"><div class="icon ig"><img src="https://cdn.simpleicons.org/instagram/white" alt="Instagram"></div><div class="txt"><b>Instagram</b><small>@amr_h_salman</small></div><span class="btn">Follow</span></a>
+<a class="link" href="https://www.facebook.com/amr.hussein.87448" target="_blank"><div class="icon fb"><img src="https://cdn.simpleicons.org/facebook/white" alt="Facebook"></div><div class="txt"><b>Facebook</b><small>Amr Hussein</small></div><span class="btn">Follow</span></a>
+<a class="link" href="https://www.youtube.com/@pcnexo" target="_blank"><div class="icon yt"><img src="https://cdn.simpleicons.org/youtube/white" alt="YouTube"></div><div class="txt"><b>YouTube - PC NEXO</b><small>@pcnexo</small></div><span class="btn">Subscribe</span></a>
+<a class="link" href="https://www.threads.com/@amr_h_salman" target="_blank"><div class="icon th">@</div><div class="txt"><b>Threads</b><small>@amr_h_salman</small></div><span class="btn">Follow</span></a>
+<a class="link" href="https://telegram.me/amr_h_slaman" target="_blank"><div class="icon tg"><img src="https://cdn.simpleicons.org/telegram/white" alt="Telegram"></div><div class="txt"><b>Telegram</b><small>@amr_h_slaman</small></div><span class="btn">Join</span></a>
+</div>
+<button class="share" id="shareBtn">Share My Page</button>
+<div class="footer">Made with ❤️ by <b>Amr Hussein</b> • © 2026</div>
+<br><br><br>
+</div>
+<script>
+const html = document.documentElement;
+const btnT = document.getElementById('themeBtn');
+let saved = localStorage.getItem('theme');
+if (saved) {
+  html.setAttribute('data-theme', saved);
+  btnT.textContent = saved === 'dark' ? '☀️' : '🌙';
+}
+btnT.onclick = () => {
+  let isDark = html.getAttribute('data-theme') === 'dark';
+  let next = isDark ? 'light' : 'dark';
+  html.setAttribute('data-theme', next);
+  localStorage.setItem('theme', next);
+  btnT.textContent = next === 'dark' ? '☀️' : '🌙';
+};
+const av = document.getElementById('avatar');
+const hero = document.getElementById('hero');
+window.addEventListener('scroll', () => {
+  let y = Math.min(window.scrollY, 200);
+  let p = y / 200;
+  let s = 1 - (p * 0.35);
+  av.style.transform = 'scale(' + s + ')';
+  hero.style.opacity = 1 - (p * 0.15);
+}, { passive: true });
+const sb = document.getElementById('shareBtn');
+sb.onclick = async () => {
+  try { await navigator.clipboard.writeText(location.href); } catch (e) {}
+  sb.textContent = 'Copied ✓';
+  setTimeout(() => { sb.textContent = 'Share My Page'; }, 1500);
+};
+</script>
+</body>
+</html>
