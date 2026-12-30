@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,108 +7,53 @@
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
-  body{font-family:'Inter',sans-serif;background:#f1f1f1;color:#111;min-height:100vh;display:flex;justify-content:center;padding:28px 16px 40px}
-  .card{width:100%;max-width:430px;text-align:center}
-  .top-badge{display:inline-block;font-size:11px;letter-spacing:3px;text-transform:uppercase;background:#111;color:#fff;padding:8px 16px;border-radius:100px;margin-bottom:20px;font-weight:600}
-  .avatar-wrap{width:150px;height:150px;margin:0 auto 16px;padding:4px;border-radius:50%;background:linear-gradient(135deg,#E11D2E 0%,#E11D2E 50%,#004D98 50%,#004D98 100%);box-shadow:0 10px 30px rgba(0,0,0,.18)}
-  .avatar-wrap img{width:100%;height:100%;object-fit:cover;border-radius:50%;border:5px solid #fff;display:block}
-  h1{font-family:'Outfit',sans-serif;font-weight:900;font-size:38px;letter-spacing:-1px;line-height:1;text-transform:uppercase;color:#111}
+  :root{
+    --bg:#f4f4f7; --card:#fff; --text:#111; --muted:#888;
+    --border:#e8e8e8; --bio-bg:#fff;
+    --grad:linear-gradient(135deg,#E11D2E 0%,#7a1e5a 50%,#004D98 100%);
+  }
+  [data-theme="dark"]{
+    --bg:#0b0b10; --card:#17171f; --text:#fff; --muted:#9a9aab;
+    --border:#2a2a35; --bio-bg:#17171f;
+  }
+  body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;justify-content:center;padding:0 16px 40px;transition:background .4s;overflow-x:hidden}
+  body::before{content:"";position:fixed;inset:0;background:radial-gradient(600px 300px at 15% 0%,rgba(225,29,46,.18),transparent 60%),radial-gradient(600px 300px at 90% 10%,rgba(0,77,152,.18),transparent 60%);pointer-events:none;z-index:0}
+  .card{width:100%;max-width:430px;text-align:center;position:relative;z-index:1}
+
+  /* زرار الليل والنهار */
+  .theme-btn{position:fixed;top:16px;right:16px;z-index:100;width:48px;height:48px;border-radius:50%;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:20px;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.12)}
+
+  /* الهيرو اللي بيصغر */
+  .hero{position:sticky;top:0;z-index:10;padding:28px 0 16px;background:var(--bg);transition:background .4s}
+  .hero-inner{transition:all .15s ease-out}
+  .top-badge{display:inline-block;font-size:11px;letter-spacing:3px;text-transform:uppercase;background:#111;color:#fff;padding:8px 16px;border-radius:100px;margin-bottom:14px;font-weight:600;transition:all .15s}
+  [data-theme="dark"] .top-badge{background:#fff;color:#111}
+  .avatar-wrap{width:220px;height:220px;margin:0 auto 12px;padding:5px;border-radius:50%;background:linear-gradient(135deg,#E11D2E 0%,#E11D2E 50%,#004D98 50%,#004D98 100%);box-shadow:0 14px 40px rgba(0,0,0,.22);transition:all .15s ease-out}
+  .avatar-wrap img{width:100%;height:100%;object-fit:cover;border-radius:50%;border:5px solid var(--card);display:block}
+  h1{font-family:'Outfit',sans-serif;font-weight:900;font-size:38px;letter-spacing:-1px;line-height:1;text-transform:uppercase;transition:all .15s}
   h1 span{color:#E11D2E}
-  .username{color:#888;font-size:14px;margin-top:8px}
-  .bio{background:#fff;border:1px solid #e5e5e5;border-radius:18px;padding:16px 14px;font-size:14px;line-height:1.8;margin:20px auto 24px;font-weight:500;box-shadow:0 4px 20px rgba(0,0,0,.05)}
+  .username{color:var(--muted);font-size:14px;margin-top:6px;transition:all .15s}
+  .bio{background:var(--bio-bg);border:1px solid var(--border);border-radius:18px;padding:16px 14px;font-size:14px;line-height:1.8;margin:18px auto 22px;font-weight:500;box-shadow:0 4px 20px rgba(0,0,0,.05)}
   .links{display:flex;flex-direction:column;gap:12px}
-  .link{display:flex;align-items:center;gap:13px;background:#fff;border:1px solid #e8e8e8;padding:14px;border-radius:18px;text-decoration:none;color:#111;transition:.2s;box-shadow:0 2px 10px rgba(0,0,0,.04);text-align:left}
+  .link{display:flex;align-items:center;gap:13px;background:var(--card);border:1px solid var(--border);padding:14px;border-radius:18px;text-decoration:none;color:var(--text);transition:.2s;box-shadow:0 2px 10px rgba(0,0,0,.04);text-align:left}
   .link:active{transform:scale(.98)}
   .icon{width:48px;height:48px;min-width:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
   .icon svg{width:26px;height:26px;fill:#fff;display:block}
   .fb{background:#1877F2}.yt{background:#FF0000}.tg{background:#229ED9}.th{background:#000}
   .ig{background:linear-gradient(45deg,#F9CE34,#EE2A7B,#6228D7)}
-  /* ثريدز رجع زي الاول - @ نضيف */
   .th span{color:#fff;font-family:'Outfit';font-weight:900;font-size:26px;line-height:1}
   .link-text{flex:1;min-width:0}
-  .link-text small{display:block;color:#888;font-size:12px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .link-text small{display:block;color:var(--muted);font-size:12px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .link-text b{font-size:15.5px;font-family:'Outfit'}
   .btn{background:#111;color:#fff;border:none;padding:9px 16px;border-radius:100px;font-family:'Inter';font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap}
-  .link:hover .btn{background:#E11D2E}
-
-  /* زرار المشاركة الجديد */
-  .share-btn{
-    margin-top:16px;width:100%;padding:14px;border-radius:16px;
-    border:1px solid #ddd;background:#fff;color:#111;
-    font-family:'Inter';font-size:14px;font-weight:700;letter-spacing:.3px;cursor:pointer;
-    transition:background .6s ease, color .6s ease, opacity .6s ease;
-  }
-  .share-btn.copied{
-    background:#16a34a !important;
-    border-color:#16a34a !important;
-    color:#fff !important;
-  }
+  [data-theme="dark"] .btn{background:#fff;color:#111}
+  .link:hover .btn{background:#E11D2E;color:#fff}
+  .share-btn{margin-top:16px;width:100%;padding:14px;border-radius:16px;border:1px solid var(--border);background:var(--card);color:var(--text);font-family:'Inter';font-size:14px;font-weight:700;cursor:pointer;transition:.6s}
+  .share-btn.copied{background:#16a34a!important;border-color:#16a34a!important;color:#fff!important}
   .share-btn.fading{opacity:.55}
-  .footer{margin-top:22px;color:#999;font-size:12px}.footer b{color:#555}
+  .footer{margin-top:22px;color:var(--muted);font-size:12px}.footer b{color:var(--text)}
+  .spacer{height:20px}
 </style>
 </head>
 <body>
-  <div class="card">
-    <div class="top-badge">✦ Official Page ✦</div>
-    <div class="avatar-wrap"><img src="amr.jpg" alt="Amr Hussein"></div>
-    <h1>AMR <span>HUSSEIN</span></h1>
-    <div class="username">@amr_h_salman</div>
-    <div class="bio">Two colors, one passion 🔴💙<br>#AlAhly4Life #ForçaBarça<br>Red soul, Blaugrana heart.</div>
-
-    <div class="links">
-      <a class="link" href="https://www.instagram.com/amr_h_salman" target="_blank">
-        <div class="icon ig"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.9.1-3.2 0-3.6 0-4.8-.1-3.3-.1-4.8-1.7-4.9-4.9-.1-1.3-.1-1.6-.1-4.8s0-3.6.1-4.8C2.4 4 4 2.4 7.2 2.3c1.2-.1 1.6-.1 4.8-.1M12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0zm0 5.8A6.2 6.2 0 1 0 18.2 12 6.2 6.2 0 0 0 12 5.8zm0 10.2A4 4 0 1 1 16 12a4 4 0 0 1-4 4zm6.4-11.8a1.4 1.4 0 1 0 1.4 1.4 1.4 1.4 0 0 0-1.4-1.4z"/></svg></div>
-        <div class="link-text"><b>Instagram</b><small>@amr_h_salman</small></div>
-        <button class="btn">Follow</button>
-      </a>
-
-      <a class="link" href="https://www.facebook.com/amr.hussein.87448" target="_blank">
-        <div class="icon fb"><svg viewBox="0 0 24 24"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.09 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.26h3.33l-.53 3.49h-2.8V24C19.61 23.09 24 18.1 24 12.07z"/></svg></div>
-        <div class="link-text"><b>Facebook</b><small>Amr Hussein</small></div>
-        <button class="btn">Follow</button>
-      </a>
-
-      <a class="link" href="https://www.youtube.com/@pcnexo" target="_blank">
-        <div class="icon yt"><svg viewBox="0 0 24 24"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 0 0 .5 6.19C0 8.07 0 12 0 12s0 3.93.5 5.81a3.02 3.02 0 0 0 2.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14C24 15.93 24 12 24 12s0-3.93-.5-5.81zM9.55 15.57V8.43L15.82 12l-6.27 3.57z"/></svg></div>
-        <div class="link-text"><b>YouTube - PC NEXO</b><small>@pcnexo</small></div>
-        <button class="btn">Subscribe</button>
-      </a>
-
-      <!-- THREADS - رجع زي الاول -->
-      <a class="link" href="https://www.threads.com/@amr_h_salman" target="_blank">
-        <div class="icon th"><span>@</span></div>
-        <div class="link-text"><b>Threads</b><small>@amr_h_salman</small></div>
-        <button class="btn">Follow</button>
-      </a>
-
-      <a class="link" href="https://telegram.me/amr_h_slaman" target="_blank">
-        <div class="icon tg"><svg viewBox="0 0 24 24"><path d="M11.94 2a10 10 0 1 0 10 10 10 10 0 0 0-10-10zm4.95 5.8-1.67 7.9c-.13.56-.46.7-.93.43l-2.56-1.9-1.24 1.19c-.14.14-.25.25-.52.25l.19-2.62 4.76-4.3c.21-.18-.04-.29-.32-.1l-5.76 3.63-2.48-.78c-.54-.17-.55-.54.11-.8l9.7-3.74c.45-.17.84.1.7.84z"/></svg></div>
-        <div class="link-text"><b>Telegram</b><small>@amr_h_slaman</small></div>
-        <button class="btn">Join</button>
-      </a>
-    </div>
-
-    <!-- زرار المشاركة الجديد - انجليزي ومن غير لوجو -->
-    <button class="share-btn" id="shareBtn">Share My Page</button>
-
-    <div class="footer">Made with ❤️ by <b>Amr Hussein</b> • © 2026</div>
-  </div>
-
-<script>
-  const btn = document.getElementById('shareBtn');
-  btn.addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(window.location.href); } catch(e) {}
-    btn.classList.remove('fading');
-    btn.classList.add('copied');
-    btn.innerText = 'Copied ✓';
-    // بعد ثانية يبدأ يتلاشى تدريجي
-    setTimeout(() => { btn.classList.add('fading'); }, 1000);
-    // بعد التلاشي يرجع ابيض تاني
-    setTimeout(() => {
-      btn.classList.remove('copied','fading');
-      btn.innerText = 'Share My Page';
-    }, 1700);
-  });
-</script>
-</body>
-</html>
+  <button class="theme-btn" id="themeBtn" aria-label="Toggle
